@@ -2,9 +2,24 @@
 
 An educational Streamlit app that uses historical adjusted closing prices to show how stock selection and weights affect a four-stock portfolio.
 
+**Team members:** Bill Bui, Minh Tri Doan
+
+- [Project report](docs/Final-Project-Report.pdf)
+- [Class presentation](docs/Final-Project-Presentation.pdf)
+- [Test results and submission checklist](docs/Verification.md)
+- [Loom Recording](https://drive.google.com/drive/folders/1UUHyulR9sBB7XL3QIR6V1VRvuzy_u8YE?usp=sharing)
+
+## Features
+
+- Enter an investment and choose Conservative, Balanced, or Growth.
+- See four distinct picks across at least three sectors, with historical returns, selection reasons, weights, and dollar allocations.
+- Open the candidate table to see all eight companies, sectors, and historical returns.
+- Compare estimated ending values for the selected profile and the same stocks weighted equally.
+- See the dollar loss and remaining value from a 10% decline on the original investment.
+
 ## Run locally
 
-Use Python 3.12. From the project folder:
+Use Python 3.12. From the project folder, install the pinned Streamlit and yfinance dependencies and start the app.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -13,6 +28,10 @@ python -m unittest discover -s tests -v
 ```
 
 Run the test command separately from Streamlit. The Python engine and its unit tests use only the standard library. Streamlit reads `data/adjusted_close_2025.csv` from disk.
+
+## AI-use disclosure
+
+OpenAI Codex assisted with assignment analysis, implementation and debugging, synthetic fixtures and verification, and frontend revisions. The running app uses deterministic Python rules and a local price snapshot. It makes no AI calls.
 
 ## Data
 
@@ -66,4 +85,3 @@ AAA, CCC, and DDD establish the three sectors. BBB takes the fourth slot. The fi
 - **Balanced** gives 0.30 × 21% + 0.27 × 30% + 0.23 × 10% + 0.20 × 5% = **17.70%**. Estimated final value is $1,000 × 1.177 = **$1,177.00**.
 - **Equal weight** gives (21% + 30% + 10% + 5%) ÷ 4 = **16.50%**. Estimated final value is **$1,165.00**.
 - **Hypothetical decline** gives a loss of $1,000 × 10% = **$100.00** and a remaining value of **$900.00**.
-
